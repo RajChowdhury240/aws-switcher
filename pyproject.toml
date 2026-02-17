@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "awsps"
+dynamic = ["version"]
+description = "Interactive AWS CLI profile switcher with TUI selector and shell integration"
+requires-python = ">=3.8"
+authors = [
+    { name = "Chowdhury Faizal Ahammed" },
+]
+keywords = ["aws", "cli", "profile", "switcher", "devtools"]
+classifiers = [
+    "Environment :: Console",
+]
+dependencies = [
+    "click>=8.0",
+    "simple-term-menu>=1.6",
+    "boto3>=1.20",
+]
+
+
+[project.scripts]
+aws-switcher = "aws_switcher.cli:main"
+
+[tool.hatch.version]
+path = "src/aws_switcher/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aws_switcher"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=aws_switcher --cov-report=term-missing"
+
+[tool.ruff]
+target-version = "py38"
+line-length = 100
